@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPS 수학 — 홈페이지가 새 주소로 이전되었습니다</title>
+  <!-- 5초 뒤 새 주소로 자동 이동 (자바스크립트가 막혀도 동작) -->
+  <meta http-equiv="refresh" content="5; url=https://gps-math.web.app" />
+  <style>
+    :root {
+      --navy: #0f2a5e;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --mint: #34d399;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR",
+                   -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      color: #fff;
+      background: radial-gradient(1200px 600px at 10% -10%, #1e3a8a 0%, transparent 60%),
+                  radial-gradient(1000px 500px at 110% 110%, #0e7490 0%, transparent 55%),
+                  linear-gradient(135deg, #0b1d4a 0%, #102a63 45%, #0c4a6e 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 배경 장식: 둥둥 떠다니는 도형 */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.18;
+      animation: float 9s ease-in-out infinite;
+    }
+    .blob.b1 { width: 220px; height: 220px; left: -60px; top: -40px;
+      background: var(--sky); animation-delay: 0s; }
+    .blob.b2 { width: 160px; height: 160px; right: -40px; top: 30%;
+      background: var(--mint); animation-delay: 1.5s; }
+    .blob.b3 { width: 120px; height: 120px; left: 12%; bottom: -30px;
+      background: #a78bfa; animation-delay: 3s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-26px) scale(1.06); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      padding: 56px 40px 48px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      animation: rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .pin {
+      font-size: 64px;
+      line-height: 1;
+      display: inline-block;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .brand {
+      margin-top: 14px;
+      font-size: 15px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      color: var(--sky);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(30px, 6vw, 46px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, #7dd3fc, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.lead {
+      margin-top: 20px;
+      font-size: clamp(16px, 2.6vw, 20px);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 36px;
+      padding: 18px 38px;
+      font-size: clamp(17px, 2.4vw, 21px);
+      font-weight: 800;
+      color: #06223f;
+      text-decoration: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7dd3fc, #34d399);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.45);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 44px rgba(52, 211, 153, 0.5);
+    }
+    .btn .arrow { font-size: 1.2em; }
+
+    .url {
+      margin-top: 18px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      word-break: break-all;
+    }
+    .url a { color: var(--sky); text-decoration: none; }
+
+    .countdown {
+      margin-top: 28px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .countdown b { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <span class="pin">📍</span>
+    <div class="brand">GPS 수학</div>
+
+    <h1>홈페이지가<br /><span class="grad">새 주소로 이전</span>되었습니다</h1>
+
+    <p class="lead">
+      홈페이지 업데이트로 인해 아래 링크로 안내드립니다.<br />
+      잠시 후 자동으로 이동합니다.
+    </p>
+
+    <a class="btn" href="https://gps-math.web.app">
+      새 홈페이지로 이동 <span class="arrow">→</span>
+    </a>
+
+    <div class="url">
+      <a href="https://gps-math.web.app">https://gps-math.web.app</a>
+    </div>
+
+    <div class="countdown">
+      <b id="sec">5</b>초 후 자동 이동합니다…
+    </div>
+  </main>
+
+  <script>
+    // 카운트다운 표시 + 자동 이동 (meta refresh와 이중 안전장치)
+    var remaining = 5;
+    var secEl = document.getElementById('sec');
+    var timer = setInterval(function () {
+      remaining -= 1;
+      if (secEl) secEl.textContent = Math.max(remaining, 0);
+      if (remaining <= 0) {
+        clearInterval(timer);
+        location.href = 'https://gps-math.web.app';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
